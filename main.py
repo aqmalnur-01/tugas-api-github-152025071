@@ -6,24 +6,38 @@ def ambil_user(username: str):
     try:
         respons = requests.get(url, timeout=10)
         if respons.status_code == 200:
-            return username, respons.json()
+            return respons.json()
         return None
     except requests.RequestException:
         return None
 
 
-if __name__ == "__main__":
-    hasil = ambil_user("aqmalnur-01")
-    if hasil is not None:
-        nama_user, data = hasil
-        print("Username:", nama_user)
-    else:
-        print("User tidak ditemukan atau gagal mengambil data.")
-
-
-def ambil_repo(username):
+def ambil_repo(username: str):
     url = f"https://api.github.com/users/{username}/repos"
-    respons = requests.get(url, timeout=10)
-    if respons.status_code == 200:
-        return respons.json()
-    return None
+    try:
+        respons = requests.get(url, timeout=10)
+        if respons.status_code == 200:
+            return respons.json()
+        return None
+    except requests.RequestException:
+        return None
+
+
+def tampilkan_profil(data: dict):
+    print("\n=== PROFIL GITHUB ===")
+    print(f"Username (login)  : {data.get('login')}")
+    print(f"Nama              : {data.get('name')}")
+    print(f"Public Repos      : {data.get('public_repos')}")
+    print(f"Followers         : {data.get('followers')}")
+    print(f"Following         : {data.get('following')}")
+    print(f"Tanggal Dibuat    : {data.get('created_at')}")
+
+
+if __name__ == "__main__":
+    username = input("Masukkan username GitHub: ").strip()
+    data_user = ambil_user(username)
+
+    if data_user is None:
+        print("User tidak ditemukan.")
+    else:
+        tampilkan_profil(data_user)
