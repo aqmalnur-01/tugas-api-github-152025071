@@ -41,3 +41,13 @@ if __name__ == "__main__":
         print("User tidak ditemukan.")
     else:
         tampilkan_profil(data_user)
+
+        daftar_repo = ambil_repo(username)
+        print("\n=== 5 REPOSITORY PERTAMA ===")
+        if daftar_repo:
+            for repo in daftar_repo[:5]:
+                nama_repo = repo.get("name")
+                bahasa = repo.get("language") or "Tidak diketahui"
+                print(f"- {nama_repo} | Bahasa: {bahasa}")
+        else:
+            print("Tidak ada repository publik atau gagal mengambil data repository.")
