@@ -19,3 +19,11 @@ if __name__ == "__main__":
         print("Username:", nama_user)
     else:
         print("User tidak ditemukan atau gagal mengambil data.")
+
+
+def ambil_repo(username):
+    url = f"https://api.github.com/users/{username}/repos"
+    respons = requests.get(url, timeout=10)
+    if respons.status_code == 200:
+        return respons.json()
+    return None
